@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vihaan's Universe</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #04040f;
+    color: #fff;
+    font-family: monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    padding: 40px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  /* starfield */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 8%  18%, #fff6 0%, transparent 100%),
+      radial-gradient(1px 1px at 22% 65%, #fff4 0%, transparent 100%),
+      radial-gradient(1px 1px at 38%  9%, #fff5 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 42%, #fff4 0%, transparent 100%),
+      radial-gradient(1px 1px at 71% 83%, #fff6 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 27%, #fff4 0%, transparent 100%),
+      radial-gradient(1px 1px at 14% 88%, #fff5 0%, transparent 100%),
+      radial-gradient(1px 1px at 47% 73%, #fff4 0%, transparent 100%),
+      radial-gradient(1px 1px at 93% 55%, #fff5 0%, transparent 100%),
+      radial-gradient(1px 1px at 62% 14%, #fff4 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 29% 38%, #fff7 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 78% 61%, #fff6 0%, transparent 100%),
+      radial-gradient(2px   2px at  4% 50%, #fff5 0%, transparent 100%),
+      radial-gradient(2px   2px at 97% 32%, #fff5 0%, transparent 100%),
+      radial-gradient(1px 1px at 42% 52%, #fff3 0%, transparent 100%),
+      radial-gradient(1px 1px at 66% 30%, #fff4 0%, transparent 100%),
+      radial-gradient(1px 1px at 19% 45%, #fff3 0%, transparent 100%),
+      radial-gradient(1px 1px at 88% 72%, #fff4 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  header {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  h1 {
+    font-size: clamp(26px, 5vw, 52px);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    text-shadow: 0 0 12px #9933ff, 0 0 35px #6600cc, 0 0 70px #3300aa;
+  }
+  .subtitle {
+    margin-top: 10px;
+    color: #7755aa;
+    font-size: 13px;
+    letter-spacing: 2px;
+  }
+  .games {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    max-width: 680px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+  }
+  .card {
+    border: 2px solid #333;
+    border-radius: 10px;
+    padding: 28px 24px;
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
+    display: block;
+    transition: transform 0.15s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .card:hover { transform: translateY(-4px); }
+  .card .icon { font-size: 44px; margin-bottom: 12px; display: block; }
+  .card h2 { font-size: 15px; margin-bottom: 8px; letter-spacing: 1px; }
+  .card p { color: #999; font-size: 11px; line-height: 1.6; }
+  .card .tag {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    opacity: 0.85;
+  }
+  .jungle  { border-color: #2a5010; background: rgba(20,50,5,.5); }
+  .jungle:hover  { border-color: #66cc33; box-shadow: 0 0 20px rgba(60,180,20,.2); }
+  .jungle  .tag  { background: rgba(60,180,20,.15); color: #66cc33; }
+
+  .elemental { border-color: #440066; background: rgba(20,0,40,.5); }
+  .elemental:hover { border-color: #aa00ff; box-shadow: 0 0 20px rgba(150,0,255,.2); }
+  .elemental .tag { background: rgba(150,0,255,.15); color: #cc55ff; }
+
+  .ant   { border-color: #553300; background: rgba(40,20,0,.5); }
+  .ant:hover   { border-color: #cc7722; box-shadow: 0 0 20px rgba(180,100,20,.2); }
+  .ant   .tag  { background: rgba(180,100,20,.15); color: #cc7722; }
+
+  .mouse { border-color: #003355; background: rgba(0,15,35,.5); }
+  .mouse:hover { border-color: #2299dd; box-shadow: 0 0 20px rgba(30,150,220,.2); }
+  .mouse .tag  { background: rgba(30,150,220,.15); color: #2299dd; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Vihaan's Universe</h1>
+    <p class="subtitle">choose your adventure</p>
+  </header>
+  <div class="games">
+    <a class="card jungle" href="https://rccooper-source.github.io/jungle-platformer/" target="_blank">
+      <span class="icon">🌴</span>
+      <h2>Jungle Platformer</h2>
+      <p>Run and jump through the jungle. Watch out for the gaps!</p>
+      <span class="tag">PLATFORMER</span>
+    </a>
+    <a class="card elemental" href="https://rccooper-source.github.io/jungle-platformer/game2.html" target="_blank">
+      <span class="icon">⚡</span>
+      <h2>Elemental Master</h2>
+      <p>Wield 6 elements across 6 worlds and defeat the Galaxy Master.</p>
+      <span class="tag">ACTION RPG</span>
+    </a>
+    <a class="card ant" href="https://rccooper-source.github.io/jungle-platformer/ant-adventure.html" target="_blank">
+      <span class="icon">🐜</span>
+      <h2>Micro Hero</h2>
+      <p>Start as an ant and grow to human-size by collecting food and defeating enemies.</p>
+      <span class="tag">ADVENTURE</span>
+    </a>
+    <a class="card mouse" href="https://rccooper-source.github.io/jungle-platformer/clever-mouse.html" target="_blank">
+      <span class="icon">🐭</span>
+      <h2>Clever Mouse</h2>
+      <p>Outsmart a cunning cat — dodge its pounces to grow smarter and hit harder.</p>
+      <span class="tag">STRATEGY</span>
+    </a>
+  </div>
+</body>
+</html>
